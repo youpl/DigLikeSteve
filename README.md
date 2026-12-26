@@ -8,8 +8,7 @@ distribution pondérée de blocs. Après 60 secondes d'inscription, les particip
 10 minutes pour détruire les blocs et obtenir le meilleur score.
 
 > **Version bêta.** Le cycle de jeu complet est vérifié sur Paper 26.1.2, mais la qualification
-> Folia et les tests de charge du lot 6 restent à mener. Voir les
-> [écarts connus](#écarts-connus-par-rapport-au-dat).
+> Folia et les tests de charge du lot 6 restent à mener. Voir l’[état de validation](#état-de-validation).
 
 ---
 
@@ -98,7 +97,7 @@ via un PDC et dans un registre à durée de vie limitée ; les réactions en cha
 l'identité. Le règlement est différé de deux ticks pour réunir les blocs et les dégâts, puis
 verrouillé par un drapeau atomique.
 
-**Compatibilité Folia réelle.** Chaque accès bloc différé passe par le `RegionScheduler`
+**Architecture prévue pour Folia (qualification serveur en attente).** Chaque accès bloc différé passe par le `RegionScheduler`
 propriétaire de sa position, chaque accès joueur par son `EntityScheduler`, et les calculs purs
 par des exécuteurs privés bornés. `dls-core` ne compile contre aucune classe Minecraft.
 
@@ -160,3 +159,11 @@ dls-test-support/    doublures de ports et bancs de test
 
 Une configuration invalide laisse le plugin chargé en mode administration : corrigez puis
 relancez le serveur.
+
+## État de validation
+
+- Paper 26.1.2 : cycle de jeu complet vérifié, selon les résultats de qualification de cette bêta.
+- Folia : architecture adaptée aux schedulers de régions et d'entités ; qualification sur un serveur Folia encore à mener.
+- Tests de charge du lot 6 : en attente.
+
+La compatibilité prévue ne constitue pas une garantie de fonctionnement en production. Tester d'abord sur un serveur isolé, avec une sauvegarde des mondes et des inventaires.
